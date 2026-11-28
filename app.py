@@ -18,7 +18,9 @@ from analytics import confidence_gauge, macronutrient_donut, sharpness_history_c
 from copilot_engine import MultimodalCopilotEngine
 from export_utils import generate_json_dossier, generate_markdown_report
 from live_stream import RTC_CONFIGURATION, LiveVisionCopilotProcessor
+from speech_recognizer import render_voice_query_button
 from streamlit_webrtc import WebRtcMode, webrtc_streamer
+import streamlit.components.v1 as components
 from tts_narrator import speak_copilot_narration
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -156,6 +158,8 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🗣️ Audio & Speech Synthesis")
     enable_voice = st.checkbox("Enable Vocal Audio Narration", value=True)
+    voice_locale = st.selectbox("Voice Language", ["English (en-US)", "Hindi (hi-IN)"], index=0)
+    lang_code = "hi-IN" if "Hindi" in voice_locale else "en-US"
     speech_rate = st.slider("Speech Speed", 0.8, 1.4, 1.05, 0.05)
 
     st.markdown("---")
@@ -306,7 +310,7 @@ with tab_snap:
             st.metric("Model Confidence", f"{findings.get('confidence', 0.9) * 100:.1f}%")
 
             if enable_voice:
-                speak_copilot_narration(findings.get("narration", ""), rate=speech_rate)
+                speak_copilot_narration(findings.get("narration", ""), rate=speech_rate, lang=lang_code)
 
 # ─────────────────────────────────────────────────────────────────────
 #  TAB 3 : Interactive Frame Q&A
@@ -314,6 +318,8 @@ with tab_snap:
 with tab_chat:
     st.markdown("### 💬 Interactive Vision Copilot Dialogue")
     st.caption("Ask natural language questions about what the camera is seeing.")
+
+    components.html(render_voice_query_button("🎙️ Speak Question (Hands-Free)", lang=lang_code), height=110)
 
     for msg in st.session_state.chat_messages:
         with st.chat_message(msg["role"]):
@@ -336,7 +342,7 @@ with tab_chat:
             st.markdown(copilot_reply)
 
         if enable_voice:
-            speak_copilot_narration(copilot_reply, rate=speech_rate)
+            speak_copilot_narration(copilot_reply, rate=speech_rate, lang=lang_code)
 
 # ─────────────────────────────────────────────────────────────────────
 #  TAB 4 : Telemetry & Reports
