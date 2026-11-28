@@ -42,17 +42,17 @@ def render_voice_query_button(button_label: str = "🎙️ Ask with Voice (Hands
     </div>
 
     <script>
-    (function() {
+    (function() {{
         const btn = document.getElementById('voice-btn');
         const status = document.getElementById('voice-status');
         const transcriptDiv = document.getElementById('voice-transcript');
 
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRec) {
+        if (!SpeechRec) {{
             btn.disabled = true;
             status.textContent = "(Web Speech API not supported in this browser)";
             return;
-        }
+        }}
 
         const recognition = new SpeechRec();
         recognition.lang = '{lang}';
@@ -61,24 +61,24 @@ def render_voice_query_button(button_label: str = "🎙️ Ask with Voice (Hands
 
         let isListening = false;
 
-        btn.addEventListener('click', function() {
-            if (!isListening) {
-                try {
+        btn.addEventListener('click', function() {{
+            if (!isListening) {{
+                try {{
                     recognition.start();
                     isListening = true;
                     btn.style.background = 'linear-gradient(135deg, #FF0055 0%, #FF5500 100%)';
                     btn.style.color = '#FFF';
                     status.textContent = 'Listening... Speak your vision query now!';
-                } catch(e) {
+                }} catch(e) {{
                     console.error(e);
-                }
-            } else {
+                }}
+            }} else {{
                 recognition.stop();
                 isListening = false;
-            }
-        });
+            }}
+        }});
 
-        recognition.onresult = function(event) {
+        recognition.onresult = function(event) {{
             const transcript = event.results[0][0].transcript;
             transcriptDiv.style.display = 'block';
             transcriptDiv.textContent = '🗣️ You asked: "' + transcript + '"';
@@ -86,20 +86,20 @@ def render_voice_query_button(button_label: str = "🎙️ Ask with Voice (Hands
             btn.style.background = 'linear-gradient(135deg, #00F5D4 0%, #00B4D8 100%)';
             btn.style.color = '#0A0F1D';
             isListening = false;
-        };
+        }};
 
-        recognition.onerror = function(event) {
+        recognition.onerror = function(event) {{
             status.textContent = 'Mic status: ' + event.error;
             btn.style.background = 'linear-gradient(135deg, #00F5D4 0%, #00B4D8 100%)';
             btn.style.color = '#0A0F1D';
             isListening = false;
-        };
+        }};
 
-        recognition.onend = function() {
+        recognition.onend = function() {{
             isListening = false;
             btn.style.background = 'linear-gradient(135deg, #00F5D4 0%, #00B4D8 100%)';
             btn.style.color = '#0A0F1D';
-        };
-    })();
+        }};
+    }})();
     </script>
     """
