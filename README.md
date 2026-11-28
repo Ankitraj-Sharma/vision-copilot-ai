@@ -1,11 +1,13 @@
 # Smart Multimodal Vision Copilot 👁️✨
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://streamlit.io/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vision-copilot-ai.streamlit.app)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green.svg)](https://opencv.org)
 [![Gemini](https://img.shields.io/badge/Gemini%202.5%20Flash-Multimodal%20LLM-blueviolet.svg)](https://deepmind.google/technologies/gemini/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](Dockerfile)
+
+> 🚀 **Live Streamlit App:** [https://vision-copilot-ai.streamlit.app](https://vision-copilot-ai.streamlit.app)
 
 > **Real-time, zero-upload Multimodal Computer Vision AI Copilot for automated pharmaceutical medicine scanning, food nutrition decomposition, printed circuit board (PCB) QA, multilingual document OCR, and hands-free spatial accessibility guidance.** Runs continuously on live webcam frames with instant client-side voice narration!
 
