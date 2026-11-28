@@ -7,9 +7,12 @@ dosage reminders, nutritional facts, and accessibility navigation cues.
 import streamlit.components.v1 as components
 
 
-def speak_copilot_narration(text: str, rate: float = 1.0, pitch: float = 1.0) -> None:
+def speak_copilot_narration(
+    text: str, rate: float = 1.0, pitch: float = 1.0, lang: str = "en-US"
+) -> None:
     """
     Renders client-side JavaScript to speak the narration aloud via browser speechSynthesis.
+    Supports multi-lingual localized synthesis (e.g., English 'en-US', Hindi 'hi-IN').
     Zero cloud API latency, completely private, and works offline in modern browsers.
     """
     if not text:
@@ -31,6 +34,7 @@ def speak_copilot_narration(text: str, rate: float = 1.0, pitch: float = 1.0) ->
             if ('speechSynthesis' in window) {{
                 window.speechSynthesis.cancel(); // Stop any pending utterance
                 var utterance = new SpeechSynthesisUtterance("{clean_text}");
+                utterance.lang = "{lang}";
                 utterance.rate = {rate};
                 utterance.pitch = {pitch};
                 utterance.volume = 1.0;
